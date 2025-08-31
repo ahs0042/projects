@@ -1,0 +1,8 @@
+{
+  "description": "Parse Suricata EVE alerts (simplified)",
+  "processors": [
+    {"json": {"field": "message", "add_to_root": true, "on_failure": [{"drop": {}}]}},
+    {"rename": {"field": "src_ip", "target_field": "source.ip", "ignore_missing": true}},
+    {"rename": {"field": "dest_ip", "target_field": "destination.ip", "ignore_missing": true}}
+  ]
+}

@@ -1,0 +1,13 @@
+<!-- Local Wazuh rule to flag suspicious PowerShell -->
+<group name="local,windows,powershell">
+  <rule id="100100" level="8">
+    <if_sid>61610</if_sid>
+    <match>powershell.exe</match>
+    <description>Suspicious PowerShell usage detected</description>
+  </rule>
+  <rule id="100101" level="10">
+    <if_sid>61610</if_sid>
+    <regex>EncodedCommand|-enc|DownloadString|IEX|Bypass</regex>
+    <description>High-risk PowerShell indicators</description>
+  </rule>
+</group>

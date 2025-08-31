@@ -1,0 +1,2 @@
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	trans_id	rtt	query	qclass	qclass_name	qtype	qtype_name	rcode	rcode_name	AA	TC	RD	RA	Z	answers	TTLs	rejected
+1721030400.000000	CQ41bI1W3Gx	10.10.30.42	58123	1.1.1.1	53	udp	12345	0.045	examplebad.onion	1	C_INTERNET	1	A	0	NOERROR	F	F	T	F	0	-	-	F

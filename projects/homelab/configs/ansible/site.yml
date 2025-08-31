@@ -1,0 +1,53 @@
+---
+- hosts: all
+  become: yes
+  tasks:
+    - name: Ensure common tools
+      apt:
+        name:
+          - curl
+          - git
+        state: present
+        update_cache: yes
+
+- hosts: security
+  become: yes
+  tasks:
+    - name: Install Suricata (example)
+      apt:
+        name: suricata
+        state: present
+        update_cache: yes
+    - name: Deploy local.rules
+      copy:
+        src: ../configs/suricata/local.rules
+        dest: /etc/suricata/rules/local.rules
+    - name: Enable and start Suricata
+      service:
+        name: suricata
+        state: started
+        enabled: yes
+
+- hosts: monitoring
+  become: yes
+  tasks:
+    - name: Install Zeek (placeholder - use official repos)
+      apt:
+        name: zeek
+        state: present
+        update_cache: yes
+    - name: Deploy Zeek scripts
+      copy:
+        src: ../configs/zeek/scripts/suspicious_dns.zeek
+        dest: /opt/zeek/share/zeek/site/suspicious_dns.zeek
+    - name: Update local.zeek
+      copy:
+        src: ../configs/zeek/local.zeek
+        dest: /opt/zeek/share/zeek/site/local.zeek
+
+- hosts: monitoring
+  become: yes
+  tasks:
+    - name: Install Filebeat/Elastic Agent (placeholder)
+      debug:
+        msg: "Install Elastic Agent and enroll to Fleet (documentation link in ops runbook)."

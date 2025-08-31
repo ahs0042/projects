@@ -1,0 +1,20 @@
+title: Windows Suspicious PowerShell Invocation
+id: 0f5f5e29-4b1a-4f7f-9b0c-000000000001
+description: Detects risky PowerShell flags indicating obfuscation or download execution
+status: experimental
+author: Ahs0042
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4688
+    NewProcessName|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - 'EncodedCommand'
+      - '-enc'
+      - 'DownloadString'
+      - 'IEX'
+      - 'Bypass'
+  condition: selection
+level: high

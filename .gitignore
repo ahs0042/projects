@@ -1,0 +1,7 @@
+# OS/Editor
+.DS_Store
+*.swp
+# MkDocs/Jekyll or build caches
+site/
+.cache/
+.jekyll-cache/
